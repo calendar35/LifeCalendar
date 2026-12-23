@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calendar-user-v1.6';
+const CACHE_NAME = 'calendar-user-v2.0';
 const ASSETS = [
   './',
   './index.html',
@@ -9,8 +9,6 @@ const ASSETS = [
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './icons/tg.svg',
-  './icons/fb.svg',
-  './icons/ig.svg',
   './icons/vk.svg',
   './icons/max.svg'
 ];
@@ -20,7 +18,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
-  self.skipWaiting(); // Сразу активировать новый воркер
+  self.skipWaiting();
 });
 
 // Активация: чистим старые кэши
@@ -32,26 +30,26 @@ self.addEventListener('activate', (e) => {
       );
     })
   );
-  self.clients.claim(); // Сразу взять контроль над страницами
+  self.clients.claim();
 });
 
-// Перехват запросов
+// Перехват запросов: network-first для статики, Supabase напрямую в сеть
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // 1. Игнорируем запросы к Supabase (пусть идут в сеть)
-  // Это важно, чтобы контент дня обновлялся
-  if (url.hostname.includes('supabase.co')) {
+  if (url.hostname.includes('supabase.co') || e.request.method !== 'GET') {
     return;
   }
 
-  // 2. Для всего остального (HTML, CSS, JS) используем кэш, если есть
   e.respondWith(
-    caches.match(e.request).then((response) => {
-      return response || fetch(e.request);
-    })
+    fetch(e.request)
+      .then((response) => {
+        if (response && response.ok && url.origin === self.location.origin) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(e.request))
   );
-
 });
-
-

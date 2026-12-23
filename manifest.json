@@ -1,8 +1,8 @@
 {
-  "name": "Мой Путь 2026",
-  "short_name": "Календарь",
+  "name": "Календарь жизни 2026 — Архив",
+  "short_name": "Архив 2026",
   "id": "/LifeCalendar/",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "start_url": "/LifeCalendar/index.html",
   "scope": "/LifeCalendar/",
   "display": "standalone",

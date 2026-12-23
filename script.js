@@ -13,13 +13,12 @@
     // Прогресс пользователя (из LocalStorage)
     let userProgress = {};
 
-    // Ссылки на соцсети (замените на свои)
+    // Ссылки на соцсети
     const SOCIAL_LINKS = {
         tg: 'https://t.me/lifetothefullest7',
-        fb: 'https://www.facebook.com/profile.php?id=61587677205100',
-        inst: 'https://www.instagram.com/knyazev_sergey8?igsh=bGhkbDcyOGkwajlr',
-        vk: 'https://vk.ru/lifetothefullest7',
-        max: 'https://max.ru/join/_9QufG9pokG0iO8UI19jlAR36jDuaH7JLXFLvb8Mgfc'
+        max: 'https://max.ru/join/_9QufG9pokG0iO8UI19jlAR36jDuaH7JLXFLvb8Mgfc',
+        dzen: 'https://dzen.ru/knyazev_garmoniya',
+        vk: 'https://vk.ru/id240795808'
     };
 
     // --- ГЛАВНАЯ ФУНКЦИЯ ВРЕМЕНИ (MSK UTC+3) ---
@@ -74,7 +73,10 @@
             // Если не нашли (мы до начала или после конца, или между)
             if (activeIndex === -1) {
                 if (today < STAGES[0].start) activeIndex = 0;
-                else if (today > STAGES[STAGES.length - 1].end) activeIndex = STAGES.length - 1;
+                else if (today > STAGES[STAGES.length - 1].end) {
+                    const hasCompletedAny = Object.values(userProgress).some(d => d && d.completed);
+                    activeIndex = hasCompletedAny ? STAGES.length - 1 : 0;
+                }
                 else {
                     // Ищем ближайший будущий этап
                     activeIndex = STAGES.findIndex(s => s.start > today);
@@ -145,6 +147,7 @@
 
     function updateUI() {
         renderStageNavigation();
+        renderStagePills();
         renderMonths();
         updateStats();
     }
@@ -532,14 +535,28 @@
         };
     }
 
+    function getTotalArchiveDays() {
+        if (!STAGES.length) return 365;
+        const uniqueDays = new Set();
+        STAGES.forEach(stage => {
+            const d = new Date(stage.start.getFullYear(), stage.start.getMonth(), stage.start.getDate());
+            const end = new Date(stage.end.getFullYear(), stage.end.getMonth(), stage.end.getDate());
+            while (d <= end) {
+                uniqueDays.add(getDayKey(d.getMonth(), d.getDate()));
+                d.setDate(d.getDate() + 1);
+            }
+        });
+        return uniqueDays.size || 365;
+    }
+
     function updateStats() {
         let completed = 0;
         Object.values(userProgress).forEach(d => { if(d.completed) completed++; });
-        const total = 365;
-        const remaining = total - completed;
-        const percent = Math.round((completed / total) * 100);
+        const total = getTotalArchiveDays();
+        const remaining = Math.max(0, total - completed);
+        const percent = Math.min(100, Math.round((completed / total) * 100));
 
-        const ids = { 'completedDays': completed, 'remainingDays': remaining, 'percentDays': percent + '%' };
+        const ids = { 'totalDays': total, 'completedDays': completed, 'remainingDays': remaining, 'percentDays': percent + '%' };
         for (let id in ids) {
             const el = document.getElementById(id);
             if(el) el.textContent = ids[id];
@@ -581,8 +598,25 @@
         document.getElementById('stageNextBtn').onclick = () => { if(!isLast) { currentStageIndex++; updateUI(); } };
     }
 
+    function renderStagePills() {
+        const container = document.getElementById('stagePills');
+        if (!container || !STAGES.length) return;
+        container.innerHTML = '';
+        STAGES.forEach((s, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'stage-pill' + (idx === currentStageIndex ? ' active' : '');
+            btn.textContent = s.label;
+            btn.onclick = () => {
+                currentStageIndex = idx;
+                updateUI();
+            };
+            container.appendChild(btn);
+        });
+    }
+
     function initSocialLinks() {
-        const map = { 'social-tg': 'tg', 'social-fb': 'fb', 'social-inst': 'inst', 'social-vk': 'vk', 'social-max': 'max' };
+        const map = { 'social-tg': 'tg', 'social-max': 'max', 'social-dzen': 'dzen', 'social-vk': 'vk' };
         Object.keys(map).forEach(cls => {
             const el = document.querySelector(`.${cls}`);
             if (el && SOCIAL_LINKS[map[cls]]) el.href = SOCIAL_LINKS[map[cls]];

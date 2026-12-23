@@ -894,3 +894,139 @@ body {
     .legend-item { font-size: 14px; }
     .data-btn { min-width: 100%; } /* Кнопки на всю ширину */
 }
+
+
+/* =========================================
+   АРХИВ-ПОДАРОК 2026 / ПЕРЕХОД В 2027
+   ========================================= */
+.social-dzen { background: #fff; }
+.social-dzen:hover { background: #fff3e0; }
+
+.archive-banner {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 5px solid var(--color-primary);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.archive-banner-text {
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.archive-banner-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f5dada;
+    color: var(--color-text-light);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.archive-banner-cta strong {
+    color: var(--color-text);
+}
+
+.archive-banner-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.archive-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.archive-cta-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.archive-cta-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.archive-cta-primary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: #fff;
+}
+
+.stage-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: -24px 0 30px 0;
+}
+
+.stage-pill {
+    appearance: none;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.stage-pill:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.stage-pill.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.25);
+}
+
+@media (max-width: 600px) {
+    .archive-banner {
+        padding: 15px 16px;
+        margin-bottom: 22px;
+    }
+    .archive-banner-text {
+        font-size: 14px;
+    }
+    .archive-cta-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+    .stage-pills {
+        gap: 6px;
+        margin: -20px 0 24px 0;
+    }
+    .stage-pill {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}

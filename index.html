@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Календарь задач 2026</title>
+    <title>Календарь жизни 2026 — Архив-подарок · Сергей Князев</title>
     
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
@@ -25,20 +25,34 @@
 
     <div class="container">
         <div class="header">
-            <h1>📅 Календарь задач 2026</h1>
-            <p>Ваш путь к лучшей версии себя</p>
+            <h1>🎁 Календарь жизни 2026</h1>
+            <p>Бесплатный архив годовой программы Сергея Князева · 10 этапов в вашем ритме</p>
             <div class="social-links" id="socialLinks">
                 <a href="#" class="social-link social-tg" title="Telegram" target="_blank" rel="noopener"><img src="icons/tg.svg" alt="Telegram"></a>
-                <a href="#" class="social-link social-fb" title="Facebook" target="_blank" rel="noopener"><img src="icons/fb.svg" alt="Facebook"></a>
-                <a href="#" class="social-link social-inst" title="Instagram" target="_blank" rel="noopener"><img src="icons/ig.svg" alt="Instagram"></a>
+                <a href="#" class="social-link social-max" title="MAX" target="_blank" rel="noopener"><img src="icons/max.svg" alt="MAX"></a>
+                <a href="#" class="social-link social-dzen" title="Яндекс Дзен" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1C12 7.5 16.5 12 23 12C16.5 12 12 16.5 12 23C12 16.5 7.5 12 1 12C7.5 12 12 7.5 12 1Z" fill="#2c1e1e"/></svg></a>
                 <a href="#" class="social-link social-vk" title="ВКонтакте" target="_blank" rel="noopener"><img src="icons/vk.svg" alt="ВКонтакте"></a>
-                <a href="#" class="social-link social-max" title="Max" target="_blank" rel="noopener"><img src="icons/max.svg" alt="Max"></a>
+            </div>
+        </div>
+
+        <div class="archive-banner">
+            <div class="archive-banner-text">
+                <strong>Архив-подарок открыт бесплатно и навсегда.</strong> Выбирайте любой этап и проходите в своём спокойном ритме — все заметки сохраняются прямо в вашем устройстве.
+            </div>
+            <div class="archive-banner-cta">
+                <span>Новые живые разговоры, стихи и песни 2027 года — в канале <strong>«Сергей Князев | Проверено жизнью»</strong>:</span>
+                <div class="archive-banner-links">
+                    <a href="https://t.me/lifetothefullest7" class="archive-cta-btn archive-cta-primary" target="_blank" rel="noopener">Telegram</a>
+                    <a href="https://max.ru/join/_9QufG9pokG0iO8UI19jlAR36jDuaH7JLXFLvb8Mgfc" class="archive-cta-btn" target="_blank" rel="noopener">MAX</a>
+                    <a href="https://dzen.ru/knyazev_garmoniya" class="archive-cta-btn" target="_blank" rel="noopener">Яндекс Дзен</a>
+                    <a href="https://vk.ru/id240795808" class="archive-cta-btn" target="_blank" rel="noopener">ВКонтакте</a>
+                </div>
             </div>
         </div>
 
         <div class="stats">
             <div class="stat-card">
-                <h3>Дней в году</h3><div class="value" id="totalDays">365</div>
+                <h3>Дней в архиве</h3><div class="value" id="totalDays">365</div>
             </div>
             <div class="stat-card">
                 <h3>Выполнено</h3><div class="value" id="completedDays">0</div>
@@ -58,6 +72,7 @@
         </div>
 
         <div id="stageNavigation" class="stage-navigation"></div>
+        <div id="stagePills" class="stage-pills"></div>
         
         <div class="month-grid" id="monthGrid"></div>
         
