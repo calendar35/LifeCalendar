@@ -1030,3 +1030,48 @@ body {
         font-size: 12px;
     }
 }
+
+/* Добровольная поддержка автора */
+.author-support {
+    margin-top: 24px;
+    padding: 28px 24px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: 0 5px 20px rgba(80, 22, 22, 0.06);
+    text-align: center;
+}
+
+.author-support h3 {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.author-support p {
+    max-width: 560px;
+    margin: 10px auto 20px;
+    color: var(--color-text-light);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.author-support-link {
+    min-height: 48px;
+    background: #cf302d;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.author-support-link:hover {
+    background: var(--color-primary-hover);
+}
+
+.author-support-link:focus-visible {
+    outline: 3px solid var(--color-primary-hover);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .author-support { padding: 22px 16px; }
+    .author-support-link { width: 100%; min-width: 0; padding: 14px 10px; }
+}
